@@ -53,20 +53,25 @@ def profile(request):
 
 
 
+@login_required(login_url='/user/login/')
 def fund(request):
     qs = Pay_method.objects.filter(visible=True)
     context = {'wal':qs}
     return render(request, 'acc/deposit.html',context)
 
+@login_required(login_url='/user/login/')
 def myfund(request,slug):
     post = get_object_or_404(Pay_method, slug=slug)
     if request.method == 'POST':
-        name = request.POST.get('name')
         price = request.POST.get('price')
-        wallet = request.POST.get('wallet')
         image = request.FILES.get('image')
-        user = request.POST.get('user')
-        cre = Payment(name=name,price=price,wallet=wallet,image=image,user=user)
+        cre = Payment(
+            name=post.name,
+            price=price,
+            wallet=post.wallet,
+            image=image,
+            user=request.user.username,
+        )
         cre.save()
         messages.success(request,'Your Payment will be Aproved in the next 24hrs...')
     context = {'data':post}

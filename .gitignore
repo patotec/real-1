@@ -1,1 +1,21 @@
-"db.sqlite3" 
+# Environment files
+.env
+.env.*
+!.env.example
+
+# SQLite database
+db.sqlite3
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Collected static & local media
+staticfiles_build/
+media_cdn/

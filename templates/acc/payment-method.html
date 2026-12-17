@@ -182,18 +182,17 @@
                                                 <div class="tr-single-header">
                                                     <h4>Submit Screenshot and Amount</h4>
                                                 </div>
-                                                <form action="" method="POST">
+                                                <form action="" method="POST" enctype="multipart/form-data">
+                                                    {% csrf_token %}
+                                                    {% include 'messages.html' %}
                                                     <div class="col-sm-6">
                                                         <label>Amount</label>
-                                                        <input type="text" name="price" class="form-control">
+                                                        <input type="text" name="price" class="form-control" required>
                                                     </div>
                                                     <div class="col-sm-6">
                                                         <label>Screenshot</label>
-                                                        <input type="file" name="image" class="form-control">
+                                                        <input type="file" name="image" class="form-control" required>
                                                     </div>
-                                                    <input type="hidden" name="name" value="{{data.name}}">
-                                                    <input type="hidden" name="wallet" value="{{data.wallet}}">
-                                                    <input type="hidden" name="user" value="{{user.username}}">
                                                     <input type="submit"  class="btn btn-outline-light" value="submit">
                                                 </form>
                                                
